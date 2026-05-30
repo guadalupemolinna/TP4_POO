@@ -1,0 +1,55 @@
+class Motor:
+    def __init__(self, tipo_gasolina, potencia):
+        self.tipo_gasolina = tipo_gasolina
+        self.potencia = potencia
+        self.encendido = False
+
+    def arrancar(self):
+        if not self.encendido:
+            self.encendido = True
+            return f"Motor de {self.potencia} CV arrancado."
+        return "El motor ya está en marcha."
+
+    def detener(self):
+        if self.encendido:
+            self.encendido = False
+            return "Motor detenido."
+        return "El motor ya está apagado."
+
+
+class Volante:
+    def __init__(self, tipo_agarre):
+        self.tipo_agarre = tipo_agarre
+
+    def girar(self, sentido):
+        return f"Girando el volante de tipo {self.tipo_agarre} hacia la {sentido}."
+
+
+# Clase cAuto que hereda directamente de Motor
+class cAuto(Motor):
+    def __init__(self, marca, modelo, tipo_gasolina, potencia):
+        # Inicializamos la clase padre (Motor) usando super()
+        super().__init__(tipo_gasolina, potencia)
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidad = 0
+
+    def acelerar(self, incremento):
+        if self.encendido:
+            self.velocidad += incremento
+            return f"El {self.marca} {self.modelo} acelera a {self.velocidad} km/h."
+        return "No puedes acelerar, el motor está apagado."
+
+    def mostrar_info(self):
+        estado = "Encendido" if self.encendido else "Apagado"
+        return f"Auto: {self.marca} {self.modelo} | Motor: {self.potencia} CV ({self.tipo_gasolina}) | Estado: {estado}"
+
+
+# Ejemplo de uso
+if __name__ == "__main__":
+    mi_auto = cAuto("Toyota", "Corolla", "Nafta", 150)
+    
+    print(mi_auto.mostrar_info())
+    print(mi_auto.arrancar())
+    print(mi_auto.acelerar(50))
+    print(mi_auto.detener())
